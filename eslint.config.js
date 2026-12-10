@@ -12,7 +12,7 @@ export default [
   {
     languageOptions: {
       globals: {
-        ...globals.browser
+        ...globals.node
       },
       ecmaVersion: "latest",
       sourceType: "module"
@@ -48,11 +48,18 @@ export default [
     }
   },
   {
-    files: ["src/**/*.ts"],
+    files: ["src/**/*.ts", "test/**/*.ts"],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname
+      }
+    },
     rules: {
-      // VS Code extension standard rule adjustments
-      "@typescript-eslint/no-explicit-any": "off",
-      "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_" }]
+      "@typescript-eslint/no-explicit-any": "warn",
+      "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
+      "@typescript-eslint/no-floating-promises": "error",
+      "@typescript-eslint/await-thenable": "error"
     }
   },
   eslintPluginPrettierRecommended,
@@ -60,7 +67,6 @@ export default [
     files: ["esbuild.js"],
     languageOptions: {
       globals: {
-        ...globals.browser,
         ...globals.node
       }
     }

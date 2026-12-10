@@ -2,12 +2,11 @@
 .github/**
 .vscode/**
 .vscode-test/**
+src/**
 test/**
-hack/**
-.eslintrc.json
+out/**
 eslint.config.js
 .gitignore
-.yamlfmt
 .nvmrc
 .npmrc
 .markdownlint.yaml
@@ -15,4 +14,9 @@ eslint.config.js
 .prettierrc
 renovate.json
 tsconfig.json
+tsconfig.test.json
+esbuild.js
+.yamlfmt.yaml
+.gitsv/**
+.woodpecker/**
 **/*.map
